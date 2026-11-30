@@ -3,6 +3,18 @@
    Pure Vanilla CSS Architecture
    ========================================================================== */
 
+@property --pillar-glow-reach {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --btn-border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 :root {
   /* Brand Core Color Tokens */
   --color-primary: #620000;
@@ -27,11 +39,13 @@
   --primary-900: #3b0000;
 
   /* Typography */
-  --font-hero: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: var(--font-heading);
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-hero: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-test: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-serif: var(--font-sans);
 
   /* Font Sizes with clamp() */
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
@@ -95,7 +109,7 @@
 }
 
 html {
-  font-family: var(--font-body);
+  font-family: var(--font-test);
   font-size: 16px;
   color: var(--color-charcoal);
   background-color: var(--color-warm-white);
@@ -153,7 +167,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading);
+  font-family: var(--font-test);
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.025em;
