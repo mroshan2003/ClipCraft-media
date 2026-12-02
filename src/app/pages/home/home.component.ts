@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, AfterViewInit } from '@angular/core';
+import { Component, computed, inject, signal, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from '../../core/services/navigation.service';
@@ -37,12 +37,36 @@ import { Founder } from '../../core/models/founder.model';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
-export class HomeComponent implements AfterViewInit {
+export class HomeComponent implements AfterViewInit, OnDestroy {
   readonly navService = inject(NavigationService);
   readonly contactService = inject(ContactService);
 
+  @ViewChild('heroVideoPlayer') heroVideoPlayerRef?: ElementRef<HTMLVideoElement>;
+
+  private readonly onVisibilityChange = () => {
+    if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+      const video = this.heroVideoPlayerRef?.nativeElement;
+      if (video) {
+        this.ensureHeroVideoPlaying(video);
+      }
+    }
+  };
+
   ngAfterViewInit(): void {
     this.initScrollAnimations();
+    const video = this.heroVideoPlayerRef?.nativeElement;
+    if (video) {
+      this.ensureHeroVideoPlaying(video);
+    }
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', this.onVisibilityChange);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', this.onVisibilityChange);
+    }
   }
 
   private initScrollAnimations(): void {
@@ -136,6 +160,17 @@ export class HomeComponent implements AfterViewInit {
       videoElement.play().catch(() => { });
       this.isHeroVideoPlaying.set(true);
     }
+  }
+
+  ensureHeroVideoPlaying(videoElement: HTMLVideoElement): void {
+    videoElement.muted = true;
+    videoElement.defaultMuted = true;
+    videoElement.playsInline = true;
+    videoElement.loop = true;
+    if (videoElement.paused) {
+      videoElement.play().catch(() => { });
+    }
+    this.isHeroVideoPlaying.set(true);
   }
 
   toggleHeroVideoPlay(videoElement: HTMLVideoElement): void {
