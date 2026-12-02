@@ -278,3 +278,118 @@
 .legal-divider {
   opacity: 0.4;
 }
+
+/* ==========================================================================
+   MOBILE RESPONSIVE FOOTER (<= 768px & <= 480px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .site-footer {
+    margin-top: 2rem;
+  }
+
+  /* Prevent top clipping caused by overflow:hidden + negative translateY */
+  .prefooter-banner {
+    transform: none;
+    margin-bottom: 0;
+    padding-top: 1.75rem;
+  }
+
+  .prefooter-card {
+    border-radius: 20px;
+    padding: 1.75rem 1.35rem;
+    gap: 1.35rem;
+  }
+
+  .prefooter-title {
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .prefooter-text {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .prefooter-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .prefooter-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-main {
+    padding-top: 2.25rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+
+  .footer-grid > .brand-col,
+  .footer-grid > .contact-col {
+    grid-column: 1 / -1;
+  }
+
+  .footer-logo {
+    margin-bottom: 1rem;
+  }
+
+  .footer-logo-img {
+    height: 44px;
+  }
+
+  .footer-description {
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .footer-heading {
+    font-size: 0.98rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .footer-link-list {
+    gap: 0.65rem;
+  }
+
+  .contact-line {
+    gap: 0.65rem;
+    font-size: 0.85rem;
+  }
+
+  .contact-link {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .consultation-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    padding: 1.25rem 0;
+  }
+
+  .footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.65rem;
+  }
+
+  .footer-legal-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+  }
+}

@@ -2366,3 +2366,523 @@
 .reset-btn {
   color: var(--color-muted-grey);
 }
+
+/* ==========================================================================
+   MOBILE RESPONSIVE REDESIGN (<= 768px, <= 640px, <= 480px)
+   Desktop layout above 768px remains completely untouched.
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  /* Hero Section */
+  .growth-hero-section {
+    min-height: auto;
+    padding-top: calc(var(--nav-height) + 1.75rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .hero-ambient-glow {
+    width: 240px;
+    height: 240px;
+    filter: blur(70px);
+  }
+
+  .growth-hero-eyebrow {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 0.35rem 0.5rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 16px;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    margin-bottom: 1.15rem;
+    max-width: 100%;
+  }
+
+  .eyebrow-badge {
+    font-size: 0.65rem;
+    padding: 0.12rem 0.5rem;
+  }
+
+  .growth-hero-headline {
+    font-size: clamp(1.95rem, 8.5vw, 2.5rem);
+    line-height: 1.08;
+    margin-bottom: 0.85rem;
+  }
+
+  .growth-hero-subheadline {
+    font-size: 0.98rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .growth-hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .growth-hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.9rem 1.35rem;
+    font-size: 0.95rem;
+  }
+
+  .growth-hero-rating {
+    margin-bottom: 1.65rem;
+    padding: 0.4rem 0.9rem;
+    gap: 0.35rem 0.55rem;
+  }
+
+  .gold-star {
+    font-size: 1rem;
+  }
+
+  .rating-text {
+    font-size: 0.84rem;
+  }
+
+  .rating-metric-chip {
+    font-size: 0.75rem;
+  }
+
+  .growth-video-screen {
+    border-radius: 18px;
+    border-width: 5px;
+    box-shadow: 0 20px 44px -8px rgba(0, 0, 0, 0.36);
+  }
+
+  /* Ticker */
+  .ticker-section {
+    padding: 0.9rem 0;
+  }
+
+  .ticker-content {
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .ticker-item {
+    font-size: 0.72rem;
+  }
+
+  /* About Stats & Header */
+  .about-hero-title {
+    font-size: clamp(1.65rem, 7vw, 2.15rem);
+    margin: 0.65rem auto 0.85rem;
+  }
+
+  .about-hero-desc {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    margin-bottom: 1.35rem;
+  }
+
+  .about-stats-strip {
+    width: 100%;
+    gap: 1rem;
+    padding: 1.15rem;
+    border-radius: 20px;
+  }
+
+  .stat-number {
+    font-size: 1.6rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+  }
+
+  /* Portfolio */
+  .portfolio-grid {
+    gap: 1.15rem;
+    margin-top: 1.75rem;
+  }
+
+  .project-card {
+    border-radius: 20px;
+  }
+
+  .project-info {
+    padding: 1.1rem;
+  }
+
+  .project-card-title {
+    font-size: 1.15rem;
+  }
+
+  .project-click-hint {
+    background: rgba(98, 0, 0, 0.28);
+    border: 1px solid rgba(163, 74, 74, 0.42);
+    color: #ffffff;
+    padding: 0.45rem 0.9rem;
+    border-radius: 9999px;
+    width: fit-content;
+    margin-top: 0.65rem;
+  }
+
+  .portfolio-bottom-cta {
+    margin-top: 2.25rem;
+    gap: 0.9rem;
+  }
+
+  .portfolio-bottom-cta .btn {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  /* Process */
+  .process-step-tabs {
+    gap: 0.6rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .step-nav-btn {
+    padding: 0.85rem 0.8rem;
+    border-radius: 14px;
+  }
+
+  .step-nav-num {
+    font-size: 1.1rem;
+  }
+
+  .step-nav-title {
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+
+  .active-step-card {
+    padding: 1.25rem;
+    gap: 1.25rem;
+    border-radius: 20px;
+  }
+
+  .step-active-heading {
+    font-size: 1.35rem;
+  }
+
+  .step-tagline {
+    font-size: 0.95rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .step-full-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .step-card-right {
+    padding: 1.15rem;
+    border-radius: 14px;
+  }
+
+  /* Contact */
+  .contact-layout-grid {
+    gap: 1.65rem;
+  }
+
+  .contact-lead {
+    font-size: 0.95rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .direct-channels-card {
+    padding: 1.2rem;
+    gap: 1rem;
+    border-radius: 20px;
+  }
+
+  .channel-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .channel-link,
+  .channel-text {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+  }
+
+  .contact-card {
+    padding: 1.35rem 1.15rem;
+    border-radius: 20px;
+  }
+
+  .form-card-title {
+    font-size: 1.3rem;
+  }
+
+  .form-card-subtitle {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* About Pillars & Founders */
+  .about-pillars-clean-grid {
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .clean-pillar-card {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+
+  .pillar-top-row {
+    margin-bottom: 0.75rem;
+  }
+
+  .clean-pillar-title {
+    font-size: 1.05rem;
+  }
+
+  .clean-pillar-desc {
+    font-size: 0.86rem;
+  }
+
+  .about-action-row {
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+  }
+
+  .about-action-row .btn {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .about-leadership-section {
+    padding-top: 2rem;
+  }
+
+  .about-leadership-title {
+    font-size: clamp(1.55rem, 6.5vw, 2rem);
+    margin: 0.5rem auto 0.75rem;
+  }
+
+  .about-founders-grid {
+    gap: 1.15rem;
+  }
+
+  .founder-minimal-card {
+    padding: 1rem;
+    border-radius: 20px;
+  }
+
+  .founder-photo-frame {
+    aspect-ratio: 1 / 1;
+    margin-bottom: 0.95rem;
+    border-radius: 14px;
+  }
+
+  .founder-person-name {
+    font-size: 1.15rem;
+  }
+
+  .founder-role-title {
+    font-size: 0.78rem;
+  }
+
+  .founder-social-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Services */
+  .services-editorial-grid {
+    gap: 1.15rem;
+  }
+
+  .service-editorial-card {
+    padding: 1.3rem;
+    border-radius: 20px;
+  }
+
+  .service-card-header {
+    margin-bottom: 0.95rem;
+  }
+
+  .service-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .service-card-title {
+    font-size: 1.25rem;
+  }
+
+  .service-card-desc {
+    font-size: 0.88rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .service-deliverables-block {
+    padding-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-checklist li {
+    font-size: 0.82rem;
+  }
+
+  .service-impact-callout {
+    padding: 0.7rem 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+
+  /* BTS Horizontal Filter Bar & Snap Carousel */
+  .portfolio-filter-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.45rem;
+    margin-top: 1.35rem;
+    padding: 0.25rem 0;
+  }
+
+  .portfolio-filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab-btn {
+    flex-shrink: 0;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.75rem;
+  }
+
+  .bts-grid {
+    grid-template-columns: unset;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(235px, 72vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .bts-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bts-card {
+    scroll-snap-align: start;
+    border-radius: 20px;
+  }
+
+  .bts-caption-box {
+    padding: 1rem;
+  }
+
+  /* Testimonials */
+  .testimonial-slide-card {
+    padding: 1.35rem;
+    border-radius: 20px;
+  }
+
+  .testimonial-top {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-quote {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin-bottom: 1.35rem;
+  }
+
+  .testimonial-client-meta {
+    gap: 0.85rem;
+    padding-top: 1rem;
+  }
+
+  .client-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .client-name {
+    font-size: 1rem;
+  }
+
+  .slider-controls {
+    margin-top: 1.35rem;
+    gap: 1rem;
+  }
+
+  .slider-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Why Choose Us */
+  .why-us-grid {
+    gap: 0.95rem;
+  }
+
+  .why-us-card {
+    padding: 1.3rem;
+    border-radius: 18px;
+  }
+
+  .why-card-header {
+    margin-bottom: 0.85rem;
+  }
+
+  .why-number {
+    font-size: 1.35rem;
+  }
+
+  .why-icon-wrap {
+    width: 40px;
+    height: 40px;
+  }
+
+  .why-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+  }
+
+  /* FAQ */
+  .faq-accordion-wrapper {
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    border-radius: 16px;
+  }
+
+  .faq-question-btn {
+    padding: 1.05rem 1.1rem;
+    font-size: 0.96rem;
+    line-height: 1.35;
+  }
+
+  .faq-answer-panel {
+    padding: 0 1.1rem 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 480px) {
+  .growth-video-screen {
+    border-radius: 15px;
+    border-width: 4px;
+  }
+
+  .founder-info-row {
+    gap: 0.65rem;
+  }
+}

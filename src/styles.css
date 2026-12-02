@@ -809,3 +809,85 @@ h6 {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   MOBILE RESPONSIVE DESIGN SYSTEM (<= 768px & <= 480px)
+   Desktop layout remains unchanged above 768px.
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .container,
+  .container-wide {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .section {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .section-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.11em;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.65rem, 6.5vw, 2.25rem);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-desc {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .btn-lg {
+    padding: 0.95rem 1.4rem;
+    font-size: 0.94rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 0.85rem 1rem;
+    font-size: 1rem; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  .reveal-fade-up {
+    transform: translateY(18px);
+  }
+}
+
+@media (max-width: 480px) {
+  .container,
+  .container-wide {
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+  }
+
+  .section {
+    padding-top: 2.35rem;
+    padding-bottom: 2.35rem;
+  }
+}

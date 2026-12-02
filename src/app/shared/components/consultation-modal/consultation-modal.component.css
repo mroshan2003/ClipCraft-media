@@ -196,3 +196,37 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+@media (max-width: 600px) {
+  .modal-backdrop {
+    padding: 0.65rem;
+    align-items: flex-end;
+  }
+
+  .modal-card {
+    border-radius: 20px 20px 16px 16px;
+    max-height: 92dvh;
+    padding: 1.35rem 1.15rem;
+  }
+
+  .modal-close {
+    top: 0.95rem;
+    right: 0.95rem;
+    width: 36px;
+    height: 36px;
+  }
+
+  .modal-intro {
+    margin-bottom: 1.25rem;
+    padding-right: 2.25rem;
+  }
+
+  .modal-heading {
+    font-size: 1.35rem;
+  }
+
+  .package-pill-highlight {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.75rem;
+  }
+}
