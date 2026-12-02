@@ -91,8 +91,8 @@ export class HomeComponent implements AfterViewInit {
       tagline: 'We Craft Digital Identities',
       category: 'Agency Showreel',
       metric: '+340% Viral Reach',
-      videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-photographer-in-a-studio-taking-pictures-41804-large.mp4',
-      poster: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80',
+      videoUrl: '/Videos/CCM%20INTRO.mp4',
+      poster: '',
     },
     {
       title: '📱 High-Retention Reels',

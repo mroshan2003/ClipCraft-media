@@ -60,8 +60,8 @@
       <!-- Massive Centered Cinema Video Screen Showcase -->
       <div class="growth-video-screen-wrapper">
         <div class="growth-video-screen">
-          <video #heroVideoPlayer [src]="activeHeroVideo().videoUrl" [poster]="activeHeroVideo().poster"
-            class="growth-screen-video" autoplay loop muted playsinline
+          <video #heroVideoPlayer [src]="activeHeroVideo().videoUrl" [attr.poster]="activeHeroVideo().poster || null"
+            class="growth-screen-video" autoplay loop [muted]="isHeroVideoMuted()" playsinline preload="auto"
             (click)="toggleHeroVideoPlay(heroVideoPlayer)"></video>
         </div>
       </div>
