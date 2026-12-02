@@ -59,9 +59,9 @@
 
       <!-- Massive Centered Cinema Video Screen Showcase -->
       <div class="growth-video-screen-wrapper">
-        <div class="growth-video-screen" (click)="!isHeroVideoPlaying() && ensureHeroVideoPlaying(heroVideoPlayer)">
+        <div class="growth-video-screen">
           <video #heroVideoPlayer [src]="activeHeroVideo().videoUrl" [attr.poster]="activeHeroVideo().poster || null"
-            class="growth-screen-video" autoplay loop muted [muted]="true" playsinline webkit-playsinline preload="metadata"
+            class="growth-screen-video" autoplay loop muted playsinline preload="metadata"
             (loadedmetadata)="ensureHeroVideoPlaying(heroVideoPlayer)"
             (loadeddata)="ensureHeroVideoPlaying(heroVideoPlayer)"
             (canplay)="ensureHeroVideoPlaying(heroVideoPlayer)"
