@@ -59,13 +59,22 @@
 
       <!-- Massive Centered Cinema Video Screen Showcase -->
       <div class="growth-video-screen-wrapper">
-        <div class="growth-video-screen">
+        <div class="growth-video-screen" (click)="!isHeroVideoPlaying() && ensureHeroVideoPlaying(heroVideoPlayer)">
           <video #heroVideoPlayer [src]="activeHeroVideo().videoUrl" [attr.poster]="activeHeroVideo().poster || null"
-            class="growth-screen-video" autoplay loop muted [muted]="true" playsinline webkit-playsinline preload="auto"
+            class="growth-screen-video" autoplay loop muted [muted]="true" playsinline webkit-playsinline preload="metadata"
             (loadedmetadata)="ensureHeroVideoPlaying(heroVideoPlayer)"
+            (loadeddata)="ensureHeroVideoPlaying(heroVideoPlayer)"
             (canplay)="ensureHeroVideoPlaying(heroVideoPlayer)"
-            (stalled)="ensureHeroVideoPlaying(heroVideoPlayer)"
-            (pause)="ensureHeroVideoPlaying(heroVideoPlayer)"></video>
+            (playing)="onHeroVideoPlaying()"></video>
+          @if (showHeroPlayFallback() && !isHeroVideoPlaying()) {
+            <button type="button" class="hero-video-fallback-btn"
+              (click)="ensureHeroVideoPlaying(heroVideoPlayer)" aria-label="Play intro video">
+              <span class="hero-fallback-icon">
+                <app-icon name="play" [size]="22" />
+              </span>
+              <span>Tap to Play Intro</span>
+            </button>
+          }
         </div>
       </div>
     </div>

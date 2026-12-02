@@ -17,6 +17,7 @@ export class NavigationService {
 
   private isManualScrolling = false;
   private manualScrollTimer: any = null;
+  private lastScrollCheck = 0;
 
   // Tracked section IDs in bottom-to-top order for reverse scan
   private readonly trackedSections = [
@@ -61,10 +62,17 @@ export class NavigationService {
 
   private handleScroll(): void {
     if (typeof window === 'undefined') return;
-    this.isScrolled.set(window.scrollY > 40);
+    const scrolled = window.scrollY > 40;
+    if (this.isScrolled() !== scrolled) {
+      this.isScrolled.set(scrolled);
+    }
 
     if (!this.isManualScrolling) {
-      this.updateActiveSection();
+      const now = Date.now();
+      if (now - this.lastScrollCheck >= 120) {
+        this.lastScrollCheck = now;
+        this.updateActiveSection();
+      }
     }
   }
 

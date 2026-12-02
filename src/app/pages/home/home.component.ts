@@ -42,6 +42,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   readonly contactService = inject(ContactService);
 
   @ViewChild('heroVideoPlayer') heroVideoPlayerRef?: ElementRef<HTMLVideoElement>;
+  private fallbackTimer: any = null;
 
   private readonly onVisibilityChange = () => {
     if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
@@ -52,37 +53,58 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
   };
 
+  private readonly onFirstUserGesture = () => {
+    const video = this.heroVideoPlayerRef?.nativeElement;
+    if (video && video.paused) {
+      this.ensureHeroVideoPlaying(video);
+    }
+  };
+
   ngAfterViewInit(): void {
     this.initScrollAnimations();
     const video = this.heroVideoPlayerRef?.nativeElement;
     if (video) {
       this.ensureHeroVideoPlaying(video);
+      this.fallbackTimer = setTimeout(() => {
+        if (video.paused) {
+          this.showHeroPlayFallback.set(true);
+        }
+      }, 1600);
     }
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', this.onVisibilityChange);
+      document.addEventListener('touchstart', this.onFirstUserGesture, { passive: true });
+      document.addEventListener('pointerdown', this.onFirstUserGesture, { passive: true });
     }
   }
 
   ngOnDestroy(): void {
+    if (this.fallbackTimer) {
+      clearTimeout(this.fallbackTimer);
+    }
     if (typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', this.onVisibilityChange);
+      document.removeEventListener('touchstart', this.onFirstUserGesture);
+      document.removeEventListener('pointerdown', this.onFirstUserGesture);
     }
   }
 
   private initScrollAnimations(): void {
     if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
 
+    const isMobile = window.innerWidth <= 768;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: isMobile ? 0.01 : 0.08,
+        rootMargin: isMobile ? '0px 0px 60px 0px' : '0px 0px -30px 0px'
       }
     );
 
@@ -92,9 +114,11 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
     animatables.forEach((el, index) => {
       el.classList.add('reveal-fade-up');
-      const stagger = index % 3;
-      if (stagger === 1) el.classList.add('delay-150');
-      if (stagger === 2) el.classList.add('delay-300');
+      if (!isMobile) {
+        const stagger = index % 3;
+        if (stagger === 1) el.classList.add('delay-150');
+        if (stagger === 2) el.classList.add('delay-300');
+      }
       observer.observe(el);
     });
   }
@@ -148,7 +172,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   ];
 
   activeHeroVideoIndex = signal<number>(0);
-  isHeroVideoPlaying = signal<boolean>(true);
+  isHeroVideoPlaying = signal<boolean>(false);
+  showHeroPlayFallback = signal<boolean>(false);
   isHeroVideoMuted = signal<boolean>(true);
 
   activeHeroVideo = computed(() => this.heroVideoDemos[this.activeHeroVideoIndex()]);
@@ -157,8 +182,16 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.activeHeroVideoIndex.set(index);
     if (videoElement) {
       videoElement.load();
-      videoElement.play().catch(() => { });
-      this.isHeroVideoPlaying.set(true);
+      this.ensureHeroVideoPlaying(videoElement);
+    }
+  }
+
+  onHeroVideoPlaying(): void {
+    this.isHeroVideoPlaying.set(true);
+    this.showHeroPlayFallback.set(false);
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('touchstart', this.onFirstUserGesture);
+      document.removeEventListener('pointerdown', this.onFirstUserGesture);
     }
   }
 
@@ -167,10 +200,27 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     videoElement.defaultMuted = true;
     videoElement.playsInline = true;
     videoElement.loop = true;
+    videoElement.setAttribute('muted', '');
+    videoElement.setAttribute('playsinline', '');
+    videoElement.setAttribute('webkit-playsinline', '');
+
     if (videoElement.paused) {
-      videoElement.play().catch(() => { });
+      const playPromise = videoElement.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            this.isHeroVideoPlaying.set(true);
+            this.showHeroPlayFallback.set(false);
+          })
+          .catch(() => {
+            this.isHeroVideoPlaying.set(false);
+            this.showHeroPlayFallback.set(true);
+          });
+      }
+    } else {
+      this.isHeroVideoPlaying.set(true);
+      this.showHeroPlayFallback.set(false);
     }
-    this.isHeroVideoPlaying.set(true);
   }
 
   toggleHeroVideoPlay(videoElement: HTMLVideoElement): void {

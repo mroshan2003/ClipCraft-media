@@ -301,6 +301,10 @@
     gap: 1.35rem;
   }
 
+  .prefooter-card::after {
+    animation: none;
+  }
+
   .prefooter-title {
     font-size: clamp(1.45rem, 6vw, 1.85rem);
     margin-bottom: 0.65rem;

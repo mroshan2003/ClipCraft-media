@@ -120,7 +120,7 @@ html {
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--color-warm-white);
   color: var(--color-charcoal);
   line-height: 1.6;
@@ -820,6 +820,21 @@ h6 {
     --nav-height: 68px;
   }
 
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-fade-up {
+    transform: translateY(14px);
+    will-change: auto;
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  }
+
+  .reveal-fade-in,
+  .reveal-scale-up {
+    will-change: auto;
+  }
+
   .container,
   .container-wide {
     padding-left: 1rem;
@@ -872,10 +887,6 @@ h6 {
   .form-textarea {
     padding: 0.85rem 1rem;
     font-size: 1rem; /* Prevents iOS Safari auto-zoom on focus */
-  }
-
-  .reveal-fade-up {
-    transform: translateY(18px);
   }
 }
 
