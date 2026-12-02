@@ -61,8 +61,7 @@
       <div class="growth-video-screen-wrapper">
         <div class="growth-video-screen">
           <video #heroVideoPlayer [src]="activeHeroVideo().videoUrl" [attr.poster]="activeHeroVideo().poster || null"
-            class="growth-screen-video" autoplay loop [muted]="isHeroVideoMuted()" playsinline preload="auto"
-            (click)="toggleHeroVideoPlay(heroVideoPlayer)"></video>
+            class="growth-screen-video" autoplay loop [muted]="isHeroVideoMuted()" playsinline preload="auto"></video>
         </div>
       </div>
     </div>
